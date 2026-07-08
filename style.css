@@ -1,0 +1,548 @@
+/* =====================================
+GOOGLE FONT & RESET
+===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    padding:25px;
+    transition:.4s;
+    background:linear-gradient(135deg,#6dd5fa,#2980b9);
+}
+
+/* =====================================
+THEME VARIABLES
+===================================== */
+
+:root{
+
+    --bg:#f4f6fb;
+    --card:#ffffff;
+    --text:#222;
+    --primary:#2563eb;
+    --secondary:#3b82f6;
+    --shadow:0 10px 25px rgba(0,0,0,.12);
+    --border:#ddd;
+
+}
+
+body.dark{
+    --bg:#121212;
+    --card:#1e1e1e;
+    --text:#f2f2f2;
+    --primary:#60a5fa;
+    --secondary:#3b82f6;
+    --shadow:0 10px 25px rgba(0,0,0,.5);
+    --border:#333;
+
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+}
+
+/* =====================================
+HEADER
+===================================== */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+    flex-wrap:wrap;
+    gap:20px;
+
+}
+
+header h1{
+    font-size:34px;
+    color:var(--primary);
+
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:25px;
+
+}
+
+#dateTime{
+    text-align:right;
+
+}
+
+#time{
+    font-size:28px;
+
+}
+
+#date{
+    font-size:15px;
+    opacity:.7;
+}
+
+/* =====================================
+THEME SWITCH
+===================================== */
+
+.switch{
+    position:relative;
+    width:60px;
+    height:30px;
+}
+
+.switch input{
+    display:none;
+
+}
+
+.slider{
+    position:absolute;
+    cursor:pointer;
+    background:#584e4e;
+    inset:0;
+    border-radius:30px;
+    transition:.3s;
+}
+
+.slider::before{
+    content:"";
+    width:24px;
+    height:24px;
+    position:absolute;
+    background:#fff;
+    left:3px;
+    top:3px;
+    border-radius:50%;
+    transition:.3s;
+}
+
+input:checked + .slider{
+    background:var(--primary);
+
+}
+
+input:checked + .slider::before{
+    transform:translateX(30px);
+
+}
+
+/* =====================================
+DASHBOARD
+===================================== */
+
+.dashboard{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:25px;
+
+}
+
+/* =====================================
+CARD
+===================================== */
+
+.card{
+    background:var(--card);
+    border-radius:20px;
+    padding:35px;
+    text-align:center;
+    box-shadow:var(--shadow);
+    cursor:pointer;
+    transition:.35s;
+    border:1px solid transparent;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    border-color:var(--primary);
+}
+
+.card i{
+    font-size:50px;
+    color:var(--primary);
+    margin-bottom:18px;
+}
+
+.card h2{
+    font-size:22px;
+}
+
+/* =====================================
+FEATURE SECTION
+===================================== */
+
+.feature{
+    background:var(--card);
+    border-radius:20px;
+    padding:35px;
+    box-shadow:var(--shadow);
+    animation:fade .35s;
+}
+
+.hidden{
+    display:none;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+/* =====================================
+BACK BUTTON
+===================================== */
+
+.backBtn{
+    background:var(--primary);
+    color:#fff;
+    border:none;
+    padding:12px 24px;
+    border-radius:10px;
+    cursor:pointer;
+    margin-bottom:20px;
+    transition:.3s;
+}
+
+.backBtn:hover{
+    background:var(--secondary);
+}
+
+/* =====================================
+BUTTON
+===================================== */
+
+button{
+    background:var(--primary);
+    color:white;
+    border:none;
+    padding:12px 18px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+
+}
+
+button:hover{
+    background:var(--secondary);
+
+}
+
+/* =====================================
+INPUT
+===================================== */
+
+input{
+    width:100%;
+    padding:12px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    outline:none;
+    background:transparent;
+    color:var(--text);
+
+}
+
+/* =====================================
+SECTION TITLES
+===================================== */
+
+.feature h2{
+    margin-bottom:20px;
+    color:var(--primary);
+
+}
+/* =====================================
+TODO LIST
+===================================== */
+
+.todo-input,
+.goalInput{
+    display:flex;
+    gap:10px;
+    margin-bottom:25px;
+}
+
+.todo-input input,
+.goalInput input{
+    flex:1;
+}
+
+#taskList,
+#goalList{
+    list-style:none;
+}
+
+#taskList li,
+#goalList li{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    padding:15px;
+    margin-bottom:12px;
+    background:rgba(0,0,0,.04);
+    border-radius:12px;
+    transition:.3s;
+}
+
+body.dark #taskList li,
+body.dark #goalList li{
+    background:rgba(255,255,255,.06);
+}
+
+.task-actions,
+.goal-actions{
+    display:flex;
+    gap:8px;
+}
+
+.task-actions button,
+.goal-actions button{
+    padding:8px 10px;
+    font-size:14px;
+}
+
+.completed{
+    text-decoration:line-through;
+    opacity:.6;
+}
+
+.important{
+    border-left:5px solid orange;
+}
+
+/* =====================================
+PLANNER
+===================================== */
+
+#plannerContainer{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.planner-row{
+    display:grid;
+    grid-template-columns:100px 1fr;
+    gap:15px;
+    align-items:center;
+}
+
+.planner-row span{
+    font-weight:600;
+}
+
+.planner-row textarea{
+    width:100%;
+    min-height:70px;
+    padding:10px;
+    resize:vertical;
+    border-radius:10px;
+    border:1px solid var(--border);
+    background:transparent;
+    color:var(--text);
+}
+
+/* =====================================
+POMODORO
+===================================== */
+
+#timer{
+    font-size:70px;
+    text-align:center;
+    margin:30px 0;
+    color:var(--primary);
+}
+
+#sessionLabel{
+    text-align:center;
+    margin-bottom:25px;
+    font-size:18px;
+}
+
+.timerButtons{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+/* =====================================
+QUOTE
+===================================== */
+
+.quoteCard{
+    text-align:center;
+    padding:30px;
+}
+
+#quoteText{
+    font-size:22px;
+    line-height:1.7;
+    margin-bottom:20px;
+}
+
+#quoteAuthor{
+    margin-bottom:25px;
+    color:var(--primary);
+    font-weight:600;
+}
+
+/* =====================================
+WEATHER
+===================================== */
+
+.weatherCard{
+    text-align:center;
+    padding:30px;
+}
+
+.weatherCard h1{
+    font-size:70px;
+    margin:15px 0;
+    color:var(--primary);
+}
+
+.weatherCard p{
+    margin:10px 0;
+    font-size:18px;
+}
+
+/* =====================================
+GOALS
+===================================== */
+
+#goalProgress{
+    margin-top:20px;
+    text-align:center;
+    color:var(--primary);
+}
+
+.progress-bar{
+    width:100%;
+    height:10px;
+    background:#ddd;
+    border-radius:20px;
+    margin-top:15px;
+    overflow:hidden;
+}
+
+.progress{
+    height:100%;
+    width:0%;
+    background:limegreen;
+    transition:.4s;
+}
+
+/* =====================================
+SCROLLBAR
+===================================== */
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:var(--primary);
+    border-radius:20px;
+}
+
+/* =====================================
+RESPONSIVE
+===================================== */
+
+@media(max-width:900px){
+
+    header{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .header-right{
+        width:100%;
+        justify-content:space-between;
+    }
+
+}
+
+@media(max-width:768px){
+
+    body{
+        padding:15px;
+    }
+
+    header h1{
+        font-size:28px;
+    }
+
+    .dashboard{
+        grid-template-columns:1fr;
+    }
+
+    .todo-input,
+    .goalInput{
+        flex-direction:column;
+    }
+
+    .planner-row{
+        grid-template-columns:1fr;
+    }
+
+    #timer{
+        font-size:55px;
+    }
+
+    .weatherCard h1{
+        font-size:55px;
+    }
+
+}
+
+@media(max-width:480px){
+
+    .feature{
+        padding:20px;
+    }
+
+    .card{
+        padding:25px;
+    }
+
+    .card h2{
+        font-size:20px;
+    }
+
+    #time{
+        font-size:22px;
+    }
+
+    #quoteText{
+        font-size:18px;
+    }
+
+} 

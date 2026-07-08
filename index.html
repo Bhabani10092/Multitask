@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<!-- ===========================
+HEADER
+=========================== -->
+
+<header>
+
+    <h1>Productivity Dashboard</h1>
+
+    <div class="header-right">
+
+        <div id="dateTime">
+            <h2 id="time">00:00:00</h2>
+            <p id="date">Loading...</p>
+        </div>
+
+        <label class="switch">
+
+            <input type="checkbox" id="themeToggle">
+
+            <span class="slider"></span>
+
+        </label>
+
+    </div>
+
+</header>
+
+
+<!-- ===========================
+Dashboard Cards
+=========================== -->
+
+<section id="dashboard" class="dashboard">
+
+    <div class="card" data-feature="todo">
+        <i class="fa-solid fa-list-check"></i>
+        <h2>Todo List</h2>
+    </div>
+
+    <div class="card" data-feature="planner">
+        <i class="fa-solid fa-calendar-days"></i>
+        <h2>Daily Planner</h2>
+    </div>
+
+    <div class="card" data-feature="pomodoro">
+        <i class="fa-solid fa-clock"></i>
+        <h2>Pomodoro</h2>
+    </div>
+
+    <div class="card" data-feature="quote">
+        <i class="fa-solid fa-quote-left"></i>
+        <h2>Motivation</h2>
+    </div>
+
+    <div class="card" data-feature="weather">
+        <i class="fa-solid fa-cloud-sun"></i>
+        <h2>Weather</h2>
+    </div>
+
+    <div class="card" data-feature="goals">
+        <i class="fa-solid fa-bullseye"></i>
+        <h2>Daily Goals</h2>
+    </div>
+
+</section>
+
+<!-- ===========================
+FEATURE CONTAINER
+=========================== -->
+
+<section id="featureContainer">
+
+<!-- ===================
+TODO LIST
+=================== -->
+
+<div class="feature hidden" id="todo">
+
+<button class="backBtn">
+<i class="fa-solid fa-arrow-left"></i> Back
+</button>
+<h2>Todo List</h2>
+<div class="todo-input">
+    <input
+        type="text"
+        id="taskInput"
+        placeholder="Enter task">
+        <button id="addTask">
+        Add Task
+        </button>
+
+</div>
+<ul id="taskList"></ul>
+
+</div>
+
+<!-- ===================
+PLANNER
+=================== -->
+
+<div class="feature hidden" id="planner">
+
+    <button class="backBtn">
+    <i class="fa-solid fa-arrow-left"></i>
+    Back
+    </button>
+    <h2>Daily Planner</h2>
+
+    <div id="plannerContainer">
+
+    </div>
+
+</div>
+
+<!-- ===================
+POMODORO
+=================== -->
+
+<div class="feature hidden" id="pomodoro">
+
+<button class="backBtn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Back
+
+</button>
+
+<h2>Pomodoro Timer</h2>
+
+<h1 id="timer">25:00</h1>
+
+<p id="sessionLabel">
+Work Session
+</p>
+
+<div class="timerButtons">
+
+<button id="startTimer">
+Start
+</button>
+
+<button id="pauseTimer">
+Pause
+</button>
+
+<button id="resetTimer">
+Reset
+</button>
+
+</div>
+
+</div>
+
+<!-- ===================
+QUOTE
+=================== -->
+
+<div class="feature hidden" id="quote">
+
+<button class="backBtn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Back
+
+</button>
+
+<h2>Motivation Quote</h2>
+
+<div class="quoteCard">
+
+<p id="quoteText">
+Click button to load quote
+</p>
+
+<h4 id="quoteAuthor">
+
+</h4>
+
+<button id="newQuote">
+
+New Quote
+
+</button>
+
+</div>
+
+</div>
+
+<!-- ===================
+WEATHER
+=================== -->
+
+<div class="feature hidden" id="weather">
+
+<button class="backBtn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Back
+
+</button>
+
+<h2>Weather</h2>
+
+<div class="weatherCard">
+
+<h3 id="city">
+Loading...
+</h3>
+
+<h1 id="temperature">
+--
+</h1>
+
+<p id="condition">
+--
+</p>
+
+<p id="humidity">
+Humidity :
+--
+</p>
+
+<p id="wind">
+Wind :
+--
+</p>
+
+</div>
+
+</div>
+
+<!-- ===================
+GOALS
+=================== -->
+
+<div class="feature hidden" id="goals">
+
+<button class="backBtn">
+
+<i class="fa-solid fa-arrow-left"></i>
+
+Back
+
+</button>
+
+<h2>Daily Goals</h2>
+
+<div class="goalInput">
+
+<input
+type="text"
+id="goalInput"
+placeholder="Enter Goal">
+
+<button id="addGoal">
+Add Goal
+</button>
+
+</div>
+
+<ul id="goalList"></ul>
+
+<h3 id="goalProgress">
+
+0 of 0 Completed
+
+</h3>
+
+</div>
+
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>
